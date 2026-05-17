@@ -1,0 +1,12 @@
+schema_version: 1
+output_dir: ~/research
+sources_enabled: [arxiv, huggingface, semantic_scholar]
+digest_size: 5
+score_caps:
+  popularity: 45
+  artifact: 15
+arxiv_request_delay_seconds: 3
+pdf_download_timeout_seconds: 60
+hf_lookback_days: 3
+# When set, Semantic Scholar enrichment respects the rate limit (1s default).
+s2_request_delay_seconds: 1

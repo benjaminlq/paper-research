@@ -1,0 +1,11 @@
+# Regenerable artifacts
+cache/
+__pycache__/
+*.pyc
+*.pyo
+
+# Local secrets
+.env
+
+# Per-user state (uncomment to share preferences/history across machines via git)
+state/seen.jsonl

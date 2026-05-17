@@ -1,0 +1,28 @@
+schema_version: 1
+
+arxiv:
+  base_url: http://export.arxiv.org/api/query
+  request_delay_seconds: 3
+  max_results_per_query: 50
+  default_categories: [cs.CL, cs.AI, cs.LG, cs.SE]
+  query_bundles:
+    llm_agents:
+      search_query: 'cat:cs.AI AND (abs:"agent" OR abs:"tool use" OR abs:"planning" OR abs:"multi-agent")'
+      max_results_per_query: 50
+    rag:
+      search_query: 'cat:cs.CL AND (abs:"retrieval augmented" OR abs:"RAG" OR abs:"retrieval-augmented")'
+      max_results_per_query: 30
+    evaluation:
+      search_query: 'cat:cs.CL AND (abs:"benchmark" OR abs:"evaluation framework")'
+      max_results_per_query: 30
+
+huggingface:
+  trending_url: https://huggingface.co/api/daily_papers
+  lookback_days: 3
+
+semantic_scholar:
+  base_url: https://api.semanticscholar.org/graph/v1
+  recs_base_url: https://api.semanticscholar.org/recommendations/v1
+  fields: tldr,citationCount,influentialCitationCount,referenceCount,year,venue
+  request_delay_seconds: 1
+  # Set SEMANTIC_SCHOLAR_API_KEY env var to lift the rate limit.
